@@ -1,0 +1,108 @@
+/* Hallmark · tokens · genre: editorial · theme: Newsprint (tuned to the Legalnaut ink-navy)
+ * axes: paper-band light / display roman-serif / accent cool (265°)
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Paper & ink */
+  --color-paper: oklch(97.6% 0.008 85);
+  --color-paper-2: oklch(94.8% 0.011 85);
+  --color-paper-3: oklch(91.5% 0.014 85);
+  --color-ink: oklch(23% 0.03 265);
+  --color-ink-2: oklch(44% 0.025 265);
+  --color-ink-3: oklch(50% 0.022 265);
+  --color-rule: oklch(86% 0.014 85);
+  --color-rule-strong: oklch(30% 0.03 265);
+
+  /* Accent: the Legalnaut navy */
+  --color-accent: oklch(39% 0.15 265);
+  --color-accent-hover: oklch(32% 0.14 265);
+  --color-accent-ink: oklch(98% 0.005 85);
+  --color-accent-tint: oklch(93% 0.03 265);
+  --color-focus: oklch(50% 0.2 265);
+  --color-code-bg: oklch(23% 0.03 265);
+  --color-code-ink: oklch(93% 0.012 85);
+  --color-code-muted: oklch(72% 0.03 265);
+  --color-ok: oklch(48% 0.12 155);
+
+  /* Type */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
+  --text-3xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-display: clamp(2.5rem, 1.7rem + 4.2vw, 4.75rem);
+
+  /* 4pt spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --measure: 66ch;
+  --page: 72rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+
+  --rule-hair: 1px;
+  --rule-thick: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: oklch(18.5% 0.02 265);
+    --color-paper-2: oklch(22% 0.024 265);
+    --color-paper-3: oklch(26% 0.026 265);
+    --color-ink: oklch(94% 0.01 85);
+    --color-ink-2: oklch(78% 0.018 265);
+    --color-ink-3: oklch(66% 0.02 265);
+    --color-rule: oklch(32% 0.025 265);
+    --color-rule-strong: oklch(85% 0.015 85);
+    --color-accent: oklch(80% 0.1 255);
+    --color-accent-hover: oklch(87% 0.08 255);
+    --color-accent-ink: oklch(18.5% 0.02 265);
+    --color-accent-tint: oklch(28% 0.05 265);
+    --color-focus: oklch(82% 0.13 255);
+    --color-code-bg: oklch(14% 0.018 265);
+    --color-code-ink: oklch(92% 0.012 85);
+    --color-code-muted: oklch(70% 0.03 265);
+    --color-ok: oklch(78% 0.13 155);
+  }
+}
+:root[data-theme="dark"] {
+  --color-paper: oklch(18.5% 0.02 265);
+  --color-paper-2: oklch(22% 0.024 265);
+  --color-paper-3: oklch(26% 0.026 265);
+  --color-ink: oklch(94% 0.01 85);
+  --color-ink-2: oklch(78% 0.018 265);
+  --color-ink-3: oklch(66% 0.02 265);
+  --color-rule: oklch(32% 0.025 265);
+  --color-rule-strong: oklch(85% 0.015 85);
+  --color-accent: oklch(80% 0.1 255);
+  --color-accent-hover: oklch(87% 0.08 255);
+  --color-accent-ink: oklch(18.5% 0.02 265);
+  --color-accent-tint: oklch(28% 0.05 265);
+  --color-focus: oklch(82% 0.13 255);
+  --color-code-bg: oklch(14% 0.018 265);
+  --color-code-ink: oklch(92% 0.012 85);
+  --color-code-muted: oklch(70% 0.03 265);
+  --color-ok: oklch(78% 0.13 155);
+}

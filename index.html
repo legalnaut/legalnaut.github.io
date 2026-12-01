@@ -4,23 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Case File Analysis for Litigation Teams | Legalnaut</title>
-<meta name="description" content="Legalnaut reads a whole litigation case file, scans and mailboxes included, and builds the chronology, the contradictions, a proof chart and witness dossiers. Every fact cites its document and page.">
+<meta name="description" content="Legalnaut reads a whole litigation case file, scans, mailboxes and recordings included, and builds the chronology, contradictions, proof chart and witness dossiers. Ask Claude or ChatGPT about it through the Legalnaut MCP server.">
 <link rel="canonical" href="https://legalnaut.github.io/">
+<link rel="alternate" type="text/plain" href="https://legalnaut.github.io/llms.txt" title="llms.txt">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1524" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Legalnaut">
 <meta property="og:title" content="AI Case File Analysis for Litigation Teams | Legalnaut">
-<meta property="og:description" content="Chronology, contradictions, a proof chart and witness dossiers from one upload. Every fact cites its document and page.">
+<meta property="og:description" content="Chronology, contradictions, a proof chart and witness dossiers from one upload, every line tied to its page. Connect Claude or ChatGPT to the case file through MCP.">
 <meta property="og:url" content="https://legalnaut.github.io/">
 <meta property="og:image" content="https://legalnaut.github.io/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@legalnaut_com">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -34,18 +44,43 @@
       "logo": "https://legalnaut.github.io/apple-touch-icon.png",
       "sameAs": [
         "https://github.com/legalnaut",
+        "https://legalnaut.github.io/",
         "https://www.youtube.com/@Legalnaut",
         "https://x.com/legalnaut_com",
         "https://vimeo.com/legalnaut"
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://legalnaut.github.io/#website",
+      "url": "https://legalnaut.github.io/",
+      "name": "Legalnaut on GitHub Pages",
+      "publisher": { "@id": "https://legalnaut.com/#organization" }
+    },
+    {
       "@type": "SoftwareApplication",
+      "@id": "https://legalnaut.com/#software",
       "name": "Legalnaut",
       "url": "https://legalnaut.com/",
       "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Litigation case analysis",
       "operatingSystem": "Web",
-      "description": "A case intelligence workspace for litigation teams: OCR on every page, a chronology built from the documents, contradictions confirmed by a lawyer, a proof chart with its gaps, witness dossiers, deadlines from the rule and a citation check on AI answers and drafts.",
+      "description": "A case intelligence workspace for litigation teams and their clients: OCR on every page, a chronology built from the documents, contradictions a lawyer confirms, a proof chart with its gaps, witness dossiers, deadlines computed from the rule, an AI assistant with a citation check, and an MCP server for Claude, ChatGPT and other assistants.",
+      "featureList": [
+        "Imports ZIP archives, mailbox exports (.mbox, .pst, .eml, .msg), scans, chat screenshots and recordings",
+        "Chronology built from dated events in every document",
+        "Contradictions between claims, confirmed or dismissed by a lawyer",
+        "Proof chart with evidence and gaps per issue",
+        "Witness dossiers and examination outlines",
+        "AI assistant that cites document and page, with a citation check",
+        "MCP server at https://legalnaut.com/mcp for Claude, ChatGPT, Cursor and other assistants",
+        "Client access with a morning digest of new documents"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "https://legalnaut.com/pricing",
+        "description": "7-day trial, no card, unlimited users on every plan"
+      },
       "publisher": { "@id": "https://legalnaut.com/#organization" }
     },
     {
@@ -54,201 +89,300 @@
         {
           "@type": "Question",
           "name": "What files can Legalnaut read?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A ZIP of the whole case file, mailbox exports (.mbox, .pst, .eml, .msg), scanned bundles, chat screenshots and audio recordings. Scans go through OCR and recordings are transcribed." }
+          "acceptedAnswer": { "@type": "Answer", "text": "PDF, Office and OpenDocument files, Apple Pages, Numbers and Keynote, RTF, text, CSV, HTML, e-mail (.eml, .msg, .mbox, .pst) with attachments, ZIP archives, images, audio and video. Scans go through OCR, chat screenshots become conversations and recordings are transcribed." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Legalnaut have an MCP server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The server address is https://legalnaut.com/mcp (Streamable HTTP, OAuth 2.1 sign-in). Claude, ChatGPT, Claude Code, Cursor, VS Code with GitHub Copilot and other MCP clients can search and read a case file through it. Connections are read only unless you allow changes, and connecting is included in every plan and the trial." }
         },
         {
           "@type": "Question",
           "name": "Does Legalnaut decide what a document means?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. An AI finding stays a suggestion until a lawyer confirms it, and Legalnaut does not give legal advice or file anything with a court." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. An AI finding stays a suggestion until a lawyer confirms it. Legalnaut does not give legal advice and does not file anything with a court." }
         },
         {
           "@type": "Question",
-          "name": "Does Legalnaut have an API or an MCP server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Both are in development. Their documentation will be published on this page." }
+          "name": "What stops the AI from inventing an answer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every answer and every draft goes through a citation check before you see it: the cited document must exist and be visible to you, the page must exist and a quotation must really appear in it. Anything that fails is reported, not quietly repaired." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my case file used to train AI models?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Legalnaut's agreements with its model providers prohibit training on customer content." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can clients see the case?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. You invite a client into the matter with the Client role. They see the documents, chronology, hearings and deadlines they may read, get one e-mail a morning when documents are added, and cannot edit or delete. Documents marked sensitive stay with the team. A client costs nothing extra." }
         }
       ]
     }
   ]
 }
 </script>
-
-<style>
-:root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --line: #e2e0d8;
-  --accent: #1e3a8a;
-  --accent-text: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1120;
-    --surface: #111a2e;
-    --text: #e5e7eb;
-    --muted: #94a3b8;
-    --line: #1f2a44;
-    --accent: #93c5fd;
-    --accent-text: #0b1120;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111a2e;
-  --text: #e5e7eb;
-  --muted: #94a3b8;
-  --line: #1f2a44;
-  --accent: #93c5fd;
-  --accent-text: #0b1120;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.65 Georgia, "Times New Roman", serif;
-}
-.wrap { max-width: 800px; margin: 0 auto; padding: 0 16px; }
-header.top { border-bottom: 1px solid var(--line); }
-header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 18px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; }
-.brand img { width: 28px; height: 28px; }
-nav a { color: var(--muted); font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; margin-left: 16px; }
-nav a:hover { color: var(--text); }
-h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.25; letter-spacing: -.01em; }
-h1 { font-size: clamp(30px, 6vw, 44px); margin: 56px 0 18px; }
-h2 { font-size: 24px; margin: 56px 0 10px; }
-h3 { font-size: 17px; margin: 0 0 4px; }
-p { margin: 0 0 16px; }
-.lead { font-size: 19px; color: var(--muted); }
-.eyebrow { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
-.btn { display: inline-block; padding: 12px 18px; border-radius: 6px; font: 600 15px system-ui, sans-serif; text-decoration: none; border: 1px solid var(--accent); }
-.btn.primary { background: var(--accent); color: var(--accent-text); }
-.btn.ghost { color: var(--accent); }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 36px 0 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-.card p { margin: 0; font-size: 16px; }
-.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 18px; }
-.limits li { margin-bottom: 8px; }
-a { color: var(--accent); }
-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 40px; color: var(--muted); font: 14px/1.6 system-ui, sans-serif; }
-footer a { color: var(--muted); }
-@media (max-width: 520px) { nav { display: none; } }
-</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="mast">
   <div class="wrap">
-    <a class="brand" href="https://legalnaut.com/"><img src="apple-touch-icon.png" alt="" width="28" height="28">Legalnaut</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#assistant">AI assistant</a>
-      <a href="https://legalnaut.com/">legalnaut.com</a>
-    </nav>
+    <div class="mast__row">
+      <a class="brand" href="https://legalnaut.com/"><img src="apple-touch-icon.png" alt="" width="30" height="30">Legalnaut</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#ai">AI &amp; MCP</a></li>
+          <li><a href="mcp/">MCP server</a></li>
+          <li><a href="https://legalnaut.com/demo">Demo</a></li>
+          <li><a href="https://legalnaut.com/">legalnaut.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mast__line">
+      <span>Case intelligence for litigation teams and their clients</span>
+      <span>Updated December 2026</span>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
-  <h1>AI case file analysis for litigation teams</h1>
-  <p class="lead">Legalnaut reads the whole case file, scans and mailboxes included, and gives you the chronology, the contradictions, a proof chart and a dossier for every witness. Each fact cites the document, the page and the quotation it came from.</p>
-
-  <div class="cta">
-    <a class="btn primary" href="https://legalnaut.com/">Open legalnaut.com</a>
-    <a class="btn ghost" href="https://legalnaut.com/features">All features</a>
-  </div>
-
-  <div class="steps">
-    <div class="card"><h3>Upload one archive</h3><p>A ZIP of the file, a mailbox export or a folder of scans.</p></div>
-    <div class="card"><h3>Read in minutes</h3><p>About 100 documents are read, dated and cross-checked in a few minutes.</p></div>
-    <div class="card"><h3>Every line has a source</h3><p>One click opens the document on the cited page with the passage highlighted.</p></div>
-  </div>
-
-  <section id="features">
-
-    <h2>Read the file once</h2>
-    <p>Every page goes in once and nothing is analysed twice.</p>
-    <div class="items">
-      <div class="card"><h3>Archives and mailboxes</h3><p>Upload a ZIP, an .mbox, .pst, .eml or .msg export, or forward mail to the matter's address. Each message is filed with its thread, and each attachment becomes its own document.</p></div>
-      <div class="card"><h3>OCR to the last page</h3><p>Scanned bundles are read in full. A document with average OCR confidence below 70% gets a badge, so you check its quotations against the scan.</p></div>
-      <div class="card"><h3>Chats and recordings</h3><p>WhatsApp and Messenger screenshots become transcripts of who wrote what and when. Hearings and voice messages are transcribed into searchable text.</p></div>
-      <div class="card"><h3>E-mail and photo checks</h3><p>E-mails are checked against their DKIM signature and received chain, photographs against their EXIF data. Each check reports verified, failed or unavailable.</p></div>
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">AI case file analysis for litigation teams</h1>
+      <p class="hero__lead">Upload the whole file, scans, mailboxes and recordings included. Legalnaut builds the chronology, sets conflicting accounts side by side and shows what each issue still lacks. Every line cites its document and page, and you can ask Claude or ChatGPT about the file through the MCP server.</p>
+      <div class="actions">
+        <a class="btn" href="https://legalnaut.com/demo">Open the live demo</a>
+        <a class="btn btn--quiet" href="https://legalnaut.com/register">Start a 7-day trial</a>
+      </div>
+      <p class="trial">No card · unlimited users · the MCP server is in every plan</p>
     </div>
 
-    <h2>Know what happened</h2>
-    <p>Dates, people and events from every document land on one timeline.</p>
-    <div class="items">
-      <div class="card"><h3>A chronology from the documents</h3><p>A pleading that describes twelve dated events puts twelve entries on the timeline, each with its quotation. The export flags every gap of ninety days or more.</p></div>
-      <div class="card"><h3>Who said what about whom</h3><p>A profile for every person and organisation: their statements, what others said about them, the documents they wrote and the events they took part in.</p></div>
-      <div class="card"><h3>Correspondence, measured</h3><p>Who wrote to whom, how often, how long replies took and the longest silences, counted from the mail headers.</p></div>
-      <div class="card"><h3>Every sum, with its page</h3><p>Maintenance, wages, invoices, claimed and awarded amounts go into one table with payer, payee and date, and export to XLSX.</p></div>
-    </div>
-
-    <h2>Find where the accounts disagree</h2>
-    <p>Statements are split into claims, and every claim is checked against the rest of the file.</p>
-    <div class="items">
-      <div class="card"><h3>Two quotations side by side</h3><p>A contradiction shows both quotations with their documents and pages and a sentence on why they conflict.</p></div>
-      <div class="card"><h3>A lawyer confirms</h3><p>Each pair is a suggestion until you confirm or dismiss it. A dismissed pair never returns.</p></div>
-      <div class="card"><h3>No self-corroboration</h3><p>A later letter from the same author does not count as confirming their earlier claim.</p></div>
-      <div class="card"><h3>The case against you</h3><p>Devil's advocate writes the strongest opposing argument from your own matter: the weak exhibits and the contradictions that hurt.</p></div>
-    </div>
-
-    <h2>Prove it</h2>
-    <p>From issue to exhibit to gap on one chart, and every draft checked against the file.</p>
-    <div class="items">
-      <div class="card"><h3>The proof chart</h3><p>Each issue you must establish sits next to the exhibits that carry it. An issue with nothing behind it is marked as a gap.</p></div>
-      <div class="card"><h3>Evidence found as the file grows</h3><p>Every new document is weighed against every open issue, and each match waits under its issue with the quotation and page.</p></div>
-      <div class="card"><h3>Citation check</h3><p>Before you see a draft or a chat answer, Legalnaut confirms the cited document and page exist and the quotation is really there. Anything else is reported.</p></div>
-      <div class="card"><h3>Bundles and exports</h3><p>An evidence bundle as one PDF with index, bookmarks and a sha256 annex. A chronology and statement of facts as DOCX, with fixed exhibit numbers.</p></div>
-    </div>
-
-    <h2>Prepare the hearing</h2>
-    <div class="items">
-      <div class="card"><h3>Witness dossier</h3><p>Everything the file holds on one person, including the statements the records contradict, each line with document, page and quotation.</p></div>
-      <div class="card"><h3>Examination outline</h3><p>Facts that help, facts that hurt, an impeachment sequence for each inconsistency, and the questions the file cannot answer.</p></div>
-      <div class="card"><h3>Deadlines from the rule</h3><p>Time limits computed from the provision and the date they run from, with the arithmetic written out and a reminder before each one.</p></div>
-      <div class="card"><h3>Matter briefing</h3><p>Posture, what changed, next steps, gaps and risks, written from the matter's own material.</p></div>
-    </div>
-
+    <figure class="trace" aria-labelledby="trace-cap">
+      <p class="trace__ask"><span>You ask</span>“What did the site manager say about the damaged boxes? Quote the pages.”</p>
+      <ol>
+        <li><span><code>search_claims</code> finds every statement by that speaker on that topic.</span></li>
+        <li><span><code>read_document</code> opens the cited documents and reads the pages in full.</span></li>
+        <li><span>The citation check confirms each document, page and quotation exists in the file.</span></li>
+        <li><span class="trace__result">You get the answer with document, page and quotation on every line.</span></li>
+      </ol>
+      <figcaption id="trace-cap">How one question is answered. The prompt is the example from the Legalnaut setup guide.</figcaption>
+    </figure>
   </section>
 
-  <section id="assistant">
-    <h2>An AI assistant that reads before it answers</h2>
-    <p>Ask about your case in plain words. The assistant searches the file, opens the documents and reads them in full, then answers with a citation on every source.</p>
-    <div class="items">
-      <div class="card"><h3>Four ways to search</h3><p>Full text with filters, search by meaning across languages, the text of scans and recordings, and documents your team added later.</p></div>
-      <div class="card"><h3>Counts from the database</h3><p>A question that needs a number runs a read-only query on the case tables, so no model guesses a total.</p></div>
+  <div class="figures" role="list">
+    <div role="listitem"><b>≈ 170 hours</b><span>to read a 10,000-page case file by hand</span></div>
+    <div role="listitem"><b>A few minutes</b><span>to read, date and cross-check about 100 documents</span></div>
+    <div role="listitem"><b>1 click</b><span>from any line to the cited page, passage highlighted</span></div>
+  </div>
+
+  <section id="workflow" class="section" aria-labelledby="workflow-h">
+    <div class="section__head">
+      <h2 id="workflow-h">From the pile to the hearing in five stages</h2>
+      <p>Each stage builds on the one before. You read the result. Legalnaut does the paralegal-style reading in the background.</p>
+    </div>
+
+    <div class="stages">
+      <article class="stage" aria-labelledby="s1">
+        <div>
+          <span class="stage__no">01 · Intake</span>
+          <h2 id="s1">Read the file once</h2>
+          <p class="stage__intro">Every page goes in once and is never billed or analysed twice.</p>
+          <a class="stage__more" href="https://legalnaut.com/features#read">Intake on legalnaut.com →</a>
+        </div>
+        <ul class="points">
+          <li><h3>Archives and mailboxes</h3><p>Drop a ZIP, an .mbox, .pst, .eml or .msg export, or forward mail to the matter's own address. Messages join their threads and each attachment becomes a document.</p></li>
+          <li><h3>Scans, chats and recordings</h3><p>OCR runs to the last page and flags documents with low confidence. WhatsApp and Messenger screenshots become transcripts. Hearings and voice notes are transcribed by speaker.</p></li>
+          <li><h3>Photos and e-mail checks</h3><p>Scene photos get a factual description and their EXIF data. E-mail is checked against its DKIM signature and received chain, reported as verified, failed or unavailable.</p></li>
+          <li><h3>No duplicates</h3><p>A sha256 fingerprint is taken before processing, so a file already in the matter is skipped. The import screen counts pages before it starts.</p></li>
+        </ul>
+      </article>
+
+      <article class="stage" aria-labelledby="s2">
+        <div>
+          <span class="stage__no">02 · Chronology</span>
+          <h2 id="s2">Know what happened</h2>
+          <p class="stage__intro">The chronology the documents wrote, not the one memory supplies.</p>
+          <a class="stage__more" href="https://legalnaut.com/features#know">Chronology on legalnaut.com →</a>
+        </div>
+        <ul class="points">
+          <li><h3>One timeline from every document</h3><p>A pleading that describes twelve dated events puts twelve entries on the timeline, each with its quotation. The export marks every gap of 90 days or more.</p></li>
+          <li><h3>A profile for every person</h3><p>What each person said, what others said about them, what they wrote and which events they took part in.</p></li>
+          <li><h3>Correspondence, counted</h3><p>Who wrote to whom, how often, how long replies took and the longest silences, read from the mail headers.</p></li>
+          <li><h3>Every sum, with its page</h3><p>Claimed, paid and awarded amounts in one table with payer, payee and date. Totals are split by purpose and currency and export to XLSX.</p></li>
+        </ul>
+      </article>
+
+      <article class="stage" aria-labelledby="s3">
+        <div>
+          <span class="stage__no">03 · Contradictions</span>
+          <h2 id="s3">Find where the accounts disagree</h2>
+          <p class="stage__intro">Statements are split into claims, and each claim is checked against the rest of the file.</p>
+          <a class="stage__more" href="https://legalnaut.com/features#disagree">Contradictions on legalnaut.com →</a>
+        </div>
+        <ul class="points">
+          <li><h3>Two quotations, side by side</h3><p>Each contradiction shows both passages with document and page and one sentence on why they conflict.</p></li>
+          <li><h3>You confirm, the AI suggests</h3><p>A pair stays a suggestion until a lawyer confirms or dismisses it. A dismissed pair never comes back.</p></li>
+          <li><h3>No self-corroboration</h3><p>A later letter from the same author never counts as confirming that author's earlier claim.</p></li>
+          <li><h3>The case against you</h3><p>Devil's advocate drafts the strongest opposing argument from your own matter.</p></li>
+        </ul>
+      </article>
+
+      <article class="stage" aria-labelledby="s4">
+        <div>
+          <span class="stage__no">04 · Proof</span>
+          <h2 id="s4">Prove it</h2>
+          <p class="stage__intro">Issue, exhibit and gap on one chart. Every draft is checked against the file.</p>
+          <a class="stage__more" href="https://legalnaut.com/features#prove">Proof chart on legalnaut.com →</a>
+        </div>
+        <ul class="points">
+          <li><h3>The proof chart</h3><p>Each issue you must establish sits beside the exhibits for and against it. An issue with nothing behind it shows as a gap.</p></li>
+          <li><h3>Evidence matched as the file grows</h3><p>Each new document is weighed against every open issue. Matches wait under their issue for your confirmation.</p></li>
+          <li><h3>Citation check</h3><p>Before a draft reaches you, Legalnaut confirms the cited document and page exist and the quotation is really there. Failures are reported, never patched over.</p></li>
+          <li><h3>Bundles and exports</h3><p>An evidence bundle as one PDF with index, bookmarks and a sha256 annex. Chronology and statement of facts as DOCX with fixed exhibit numbers.</p></li>
+        </ul>
+      </article>
+
+      <article class="stage" aria-labelledby="s5">
+        <div>
+          <span class="stage__no">05 · Hearing</span>
+          <h2 id="s5">Walk in ready</h2>
+          <p class="stage__intro">Know the witness, the weak points and the deadline before you stand up.</p>
+          <a class="stage__more" href="https://legalnaut.com/features#hearing">Hearing prep on legalnaut.com →</a>
+        </div>
+        <ul class="points">
+          <li><h3>Witness dossier</h3><p>Everything the file holds on one person, including the statements the records contradict.</p></li>
+          <li><h3>Examination outline</h3><p>Facts that help, facts that hurt, an impeachment sequence for each inconsistency and the questions the file cannot answer.</p></li>
+          <li><h3>Deadlines from the rule</h3><p>Time limits computed from the provision and its start date, with the arithmetic shown and a reminder in each recipient's language.</p></li>
+          <li><h3>Matter briefing</h3><p>Posture, what changed, next steps, gaps and risks, marked as a working draft.</p></li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <h2>Your team and your client in one file</h2>
-  <p>Invite colleagues and clients by e-mail, on every plan, with no limit on users. The interface runs in English, Polish, German, French, Spanish, Italian, Portuguese, Dutch and Ukrainian. Evidence stays in its original language, and every view, download and export goes into an audit log.</p>
+  <section id="ai" class="section" aria-labelledby="ai-h">
+    <div class="section__head">
+      <h2 id="ai-h">Ask the file in plain words</h2>
+      <p>Use the assistant built into Legalnaut, or connect the one you already pay for. Both search before they answer and cite the page.</p>
+    </div>
 
-  <h2>What Legalnaut will not do</h2>
-  <ul class="limits">
-    <li>It does not give legal advice or decide what a document means.</li>
-    <li>It does not file anything with a court.</li>
-    <li>It is not an e-discovery platform: there is no privilege review.</li>
-  </ul>
+    <div class="split">
+      <div>
+        <h3>The built-in assistant</h3>
+        <ul class="points">
+          <li><h3>Four ways to search</h3><p>Exact words with filters, meaning across languages, the text of attachments and scans, and documents still being analysed.</p></li>
+          <li><h3>Reads before it answers</h3><p>It opens documents and mail threads in full, window by window, instead of guessing from snippets.</p></li>
+          <li><h3>Counts from the database</h3><p>A question that needs a number runs one read-only query on the case tables, so no model guesses a total.</p></li>
+          <li><h3>You approve every change</h3><p>It proposes notes and dossier entries on a card in the chat. Nothing is saved until you approve it.</p></li>
+        </ul>
+        <p class="small" style="margin-top: var(--space-sm)"><a href="https://legalnaut.com/features#ask">Everything the assistant can do →</a></p>
+      </div>
 
-  <h2>Try it on a real case</h2>
-  <p>The <a href="https://legalnaut.com/demo">live demo</a> holds a public case file with its filings already read. It needs no account and no card.</p>
+      <div class="panel">
+        <h3>Your own assistant, through MCP</h3>
+        <p>Paste one address into Claude, ChatGPT, Cursor or another MCP client and sign in. The assistant gets 22 read tools and eight ready workflows, within the rights your role already has.</p>
+        <figure class="code">
+          <figcaption><span>Server address</span></figcaption>
+          <div class="code__body"><pre><code id="ep-home">https://legalnaut.com/mcp</code></pre><button class="copy" type="button" data-copy="ep-home">Copy</button></div>
+        </figure>
+        <ul class="clients" aria-label="Assistants with setup instructions">
+          <li>Claude</li><li>ChatGPT</li><li>Claude Code</li><li>Cursor</li><li>VS Code · Copilot</li><li>Windsurf</li><li>Zed</li><li>Gemini CLI</li><li>Copilot Studio</li><li>Le Chat</li><li>Perplexity</li>
+        </ul>
+        <p class="small muted">Read only unless you allow changes. It never deletes. Questions use no pages from your plan.</p>
+        <div class="actions" style="margin-top: var(--space-md)">
+          <a class="btn" href="mcp/">Set up the MCP server</a>
+          <a class="btn btn--quiet" href="https://legalnaut.com/mcp-server">On legalnaut.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <p class="eyebrow" style="margin-top:48px">For developers</p>
-  <p>A REST API and an MCP server for Legalnaut are in development. Their documentation will be published on this page.</p>
-  <p><a href="https://m8ven.ai/mcp/legalnaut-legalnaut-github-io-16w9bo?s=readme"><img src="https://m8ven.ai/badge/mcp/legalnaut-legalnaut-github-io-16w9bo?v=eb5bd842155ee599952ba5b58416aa13" alt="M8ven Score" height="20"></a></p>
+  <section id="team" class="section" aria-labelledby="team-h">
+    <div class="split">
+      <div>
+        <h2 id="team-h">Your client follows the case</h2>
+        <p class="stage__intro">Invite the client into the matter instead of forwarding every attachment. They see the documents, chronology, hearings and deadlines they may read and get one e-mail a morning when new documents arrive.</p>
+        <p class="muted">They can add their own documents and ask the assistant about them. Documents marked sensitive stay with the team, and a client costs nothing extra. <a href="https://legalnaut.com/features#client">How client access works</a>.</p>
+      </div>
+      <ul class="points">
+        <li><h3>Unlimited users on every plan</h3><p>Invite colleagues by e-mail with a role. You pay by the page, never by the seat.</p></li>
+        <li><h3>Share one document safely</h3><p>Send a link with a six-digit code that expires after 1, 7 or 30 days. Every opening is logged.</p></li>
+        <li><h3>An audit log the people in it cannot edit</h3><p>Views, downloads, exports, sign-ins and deletions, including every call an AI assistant makes.</p></li>
+        <li><h3>Nine interface languages</h3><p>English, Polish, German, French, Spanish, Italian, Portuguese, Dutch and Ukrainian. Evidence stays in its original language.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits" class="section" aria-labelledby="limits-h">
+    <div class="section__head">
+      <h2 id="limits-h">What Legalnaut will not do</h2>
+    </div>
+    <ul class="limits">
+      <li>Give legal advice or decide what a document means.</li>
+      <li>File anything with a court.</li>
+      <li>Replace e-discovery: there is no privilege review and no review batching.</li>
+      <li>Present an AI finding as fact. It stays a suggestion until a lawyer confirms it, and every generated document opens with the words “working draft”.</li>
+    </ul>
+  </section>
+
+  <section id="demo" class="section" aria-labelledby="demo-h">
+    <div class="demo">
+      <div>
+        <h2 id="demo-h">Open a real case file before you sign up</h2>
+        <p>The demo holds the court filings of Epic Games v. Apple, already read and cross-checked. No account, no card, read only.</p>
+      </div>
+      <a class="btn" href="https://legalnaut.com/demo">Open the demo case</a>
+    </div>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faq-h">
+    <div class="section__head">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>What files can Legalnaut read?</summary><div><p>PDF, Office and OpenDocument files, Apple Pages, Numbers and Keynote, RTF, text, CSV, HTML, e-mail (.eml, .msg, .mbox, .pst) with attachments, ZIP archives, images, audio and video. Scans go through OCR, chat screenshots become conversations and recordings are transcribed.</p></div></details>
+      <details><summary>Does Legalnaut have an MCP server?</summary><div><p>Yes. The address is <code>https://legalnaut.com/mcp</code>. Claude, ChatGPT, Claude Code, Cursor, VS Code with GitHub Copilot and other MCP clients can search and read a case file through it. Connections are read only unless you allow changes, and connecting is included in every plan and the trial. <a href="mcp/">Setup for each assistant</a>.</p></div></details>
+      <details><summary>Does Legalnaut decide what a document means?</summary><div><p>No. An AI finding stays a suggestion until a lawyer confirms it. Legalnaut does not give legal advice and does not file anything with a court.</p></div></details>
+      <details><summary>What stops the AI from inventing an answer?</summary><div><p>Every answer and every draft goes through a citation check before you see it: the cited document must exist and be visible to you, the page must exist and a quotation must really appear in it. Anything that fails is reported, not quietly repaired.</p></div></details>
+      <details><summary>Is my case file used to train AI models?</summary><div><p>No. Legalnaut's agreements with its model providers prohibit training on customer content. <a href="https://legalnaut.com/security">Read the security page</a>.</p></div></details>
+      <details><summary>Can clients see the case?</summary><div><p>Yes. You invite a client into the matter with the Client role. They see the documents, chronology, hearings and deadlines they may read, get one e-mail a morning when documents are added, and cannot edit or delete. Documents marked sensitive stay with the team. A client costs nothing extra.</p></div></details>
+    </div>
+    <p class="small muted" style="margin-top: var(--space-md)">Plans are priced by the page, with unlimited users and a 7-day trial. <a href="https://legalnaut.com/pricing">See the plans</a>.</p>
+  </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <p><a href="https://legalnaut.com/">Legalnaut</a> · <a href="https://legalnaut.com/features">Features</a> · <a href="https://legalnaut.com/pricing">Pricing</a> · <a href="https://legalnaut.com/security">Security</a> · <a href="https://legalnaut.com/blog">Blog</a></p>
-    <p><a href="https://www.youtube.com/@Legalnaut">YouTube</a> · <a href="https://x.com/legalnaut_com">X</a> · <a href="https://vimeo.com/legalnaut">Vimeo</a> · <a href="https://github.com/legalnaut">GitHub</a></p>
-    <p>© 2026 Legalnaut</p>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <div>
+      <a class="brand" href="https://legalnaut.com/"><img src="apple-touch-icon.png" alt="" width="30" height="30">Legalnaut</a>
+      <p class="foot__line">Navigate the case, not the pile.</p>
+    </div>
+    <div>
+      <ul aria-label="Legalnaut">
+        <li><a href="https://legalnaut.com/">legalnaut.com</a></li>
+        <li><a href="https://legalnaut.com/features">Features</a></li>
+        <li><a href="https://legalnaut.com/mcp-server">MCP server</a></li>
+        <li><a href="https://legalnaut.com/docs/mcp">MCP setup guide</a></li>
+        <li><a href="https://legalnaut.com/pricing">Pricing</a></li>
+        <li><a href="https://legalnaut.com/security">Security</a></li>
+        <li><a href="https://legalnaut.com/changelog">Changelog</a></li>
+        <li><a href="https://legalnaut.com/blog">Blog</a></li>
+      </ul>
+      <ul aria-label="Elsewhere">
+        <li><a href="https://github.com/legalnaut">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@Legalnaut">YouTube</a></li>
+        <li><a href="https://x.com/legalnaut_com">X</a></li>
+        <li><a href="https://vimeo.com/legalnaut">Vimeo</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+      </ul>
+      <div class="listings">
+        <a href="https://m8ven.ai/mcp/legalnaut-legalnaut-github-io-16w9bo?s=readme"><img src="https://m8ven.ai/badge/mcp/legalnaut-legalnaut-github-io-16w9bo?v=eb5bd842155ee599952ba5b58416aa13" alt="M8ven Score" height="20"></a>
+        <a href="https://mcptry.com/servers/com.legalnaut/legalnaut"><img src="https://mcptry.com/badge/com.legalnaut/legalnaut" alt="mcptry status" height="20"></a>
+      </div>
+      <small>© 2026 Legalnaut. Legalnaut does not give legal advice.</small>
+    </div>
   </div>
 </footer>
 
