@@ -1,0 +1,34 @@
+# Legalnaut
+
+> Legalnaut is a case intelligence workspace for litigation teams and their clients. It reads a whole case file (PDFs, scans with OCR, mailbox exports, chat screenshots, recordings) and builds a chronology, contradictions a lawyer confirms, a proof chart with its gaps, witness dossiers and deadlines, with every line cited to document and page. Its MCP server at https://legalnaut.com/mcp lets Claude, ChatGPT, Cursor and other assistants search and read the case file.
+
+Key facts:
+
+- Product site: https://legalnaut.com/. This GitHub Pages site is an overview and an MCP setup page.
+- MCP server: `https://legalnaut.com/mcp`, Streamable HTTP, OAuth 2.1 with PKCE. Clients without OAuth can use a personal key (`ln_mcp_…`) as a bearer token.
+- Connections are read only by default. Read and change adds documents, dossier filing, team notes and contradiction review. The server never deletes anything and cannot touch settings, team, billing or plan.
+- 22 read tools, 5 change tools and 8 workflow prompts. Listed in the official MCP Registry as `com.legalnaut/legalnaut`.
+- The MCP server is included in every plan and the 7-day trial. Questions use no pages.
+- Pricing is by the page, with unlimited users and a 7-day trial that needs no card. Current prices: https://legalnaut.com/pricing
+- Legalnaut does not give legal advice, does not file anything with a court and is not an e-discovery platform. AI findings stay suggestions until a lawyer confirms them.
+- Interface languages: English, Polish, German, French, Spanish, Italian, Portuguese, Dutch, Ukrainian.
+
+## Overview
+
+- [Legalnaut overview](https://legalnaut.github.io/): the workflow from intake to hearing, the AI assistant, client access and limits
+- [Legalnaut MCP server](https://legalnaut.github.io/mcp/): setup for each assistant, all 27 tools, workflows, access levels, security and limits
+
+## Product (legalnaut.com, Markdown versions)
+
+- [Home](https://legalnaut.com/index.md): what Legalnaut does, demo, pricing summary, FAQ
+- [Features](https://legalnaut.com/features.md): every feature, grouped from intake to hearing
+- [MCP server](https://legalnaut.com/mcp-server.md): connecting Claude, ChatGPT and other assistants
+- [MCP setup guide](https://legalnaut.com/docs/mcp.md): server address, OAuth, personal keys, per-client steps, every tool and prompt, limits and troubleshooting
+
+## Optional
+
+- [Live demo](https://legalnaut.com/demo): the Epic Games v. Apple filings, read only, no account
+- [Pricing](https://legalnaut.com/pricing)
+- [Security](https://legalnaut.com/security)
+- [Changelog](https://legalnaut.com/changelog)
+- [Blog](https://legalnaut.com/blog)
